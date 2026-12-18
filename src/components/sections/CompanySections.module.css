@@ -1,0 +1,400 @@
+.section.section {
+  width: 100%;
+  max-width: var(--design-content-width);
+  margin: 0 auto;
+  padding: var(--design-section-spacing) var(--design-page-margin);
+  scroll-margin-top: calc(var(--design-header-height) + var(--design-gap-large));
+}
+
+.servicesSection.servicesSection {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--design-section-spacing) var(--design-page-margin);
+  background: var(--design-elevated);
+  scroll-margin-top: calc(var(--design-header-height) + var(--design-gap-large));
+}
+
+.aboutSection.aboutSection {
+  padding: var(--design-section-medium-spacing) var(--design-mobile-margin);
+}
+
+.faqSection.faqSection {
+  margin-bottom: var(--design-section-medium-spacing);
+  background: var(--design-elevated);
+}
+
+.faqList.faqList {
+  width: 100%;
+  max-width: var(--design-content-width);
+  margin-inline: auto;
+  gap: var(--design-gap-medium);
+}
+
+.faqItem.faqItem {
+  padding: var(--design-gap-large);
+  border: var(--design-modal-border-width) solid var(--design-border);
+  border-radius: var(--design-portfolio-card-radius);
+  background: var(--design-card-surface);
+}
+
+.faqQuestion.faqQuestion {
+  margin: 0;
+  color: var(--design-text);
+  font-size: var(--design-portfolio-card-title-mobile-size);
+  line-height: var(--design-portfolio-meta-line);
+}
+
+.faqAnswer.faqAnswer {
+  max-width: var(--design-hero-width);
+  margin: 0;
+  color: var(--design-muted);
+  font-size: var(--design-portfolio-body-size);
+  line-height: var(--design-portfolio-body-line);
+}
+
+.intro.intro {
+  max-width: var(--design-hero-width);
+}
+
+.servicesContent.servicesContent,
+.processPanel.processPanel {
+  max-width: var(--design-content-width);
+  margin-inline: auto;
+}
+
+.sectionTitle.sectionTitle {
+  margin: 0;
+  color: var(--design-text);
+  font-family: var(--font-alata), sans-serif;
+  font-size: var(--design-portfolio-heading-size);
+  font-weight: 400;
+  line-height: var(--design-portfolio-heading-line);
+}
+
+.sectionDescription.sectionDescription {
+  margin: 0;
+  color: var(--design-muted);
+  font-size: var(--design-body-size);
+  line-height: var(--design-body-line);
+}
+
+.cards.cards {
+  width: 100%;
+}
+
+.servicesContent.servicesContent {
+  width: 100%;
+}
+
+.servicesTitle.servicesTitle {
+  font-size: var(--design-title-size);
+  line-height: var(--design-modal-title-line);
+}
+
+.serviceCard.serviceCard {
+  height: 100%;
+  border-color: var(--design-border);
+  border-radius: var(--design-portfolio-card-radius);
+  background: var(--design-card-surface);
+  transition: border-color var(--design-portfolio-motion) ease-out;
+}
+
+.serviceCard.serviceCard:hover {
+  border-color: var(--design-primary);
+}
+
+.serviceIcon.serviceIcon {
+  width: var(--design-gap-large);
+  height: var(--design-gap-large);
+  border-radius: var(--design-radius);
+  background: var(--design-secondary);
+  color: var(--design-text);
+  font-size: var(--design-label-size);
+}
+
+.serviceTitle.serviceTitle {
+  margin: 0;
+  color: var(--design-text);
+  font-size: var(--design-portfolio-card-title-mobile-size);
+  line-height: var(--design-body-line);
+}
+
+.serviceSubtitle.serviceSubtitle {
+  color: var(--design-muted);
+  font-size: var(--design-label-size);
+  line-height: var(--design-portfolio-meta-line);
+}
+
+.serviceDescription.serviceDescription {
+  margin: 0;
+  color: var(--design-muted);
+  font-size: var(--design-portfolio-meta-size);
+  line-height: var(--design-portfolio-meta-line);
+}
+
+.processPanel.processPanel {
+  width: 100%;
+  margin-top: var(--design-gap-small);
+  padding: var(--design-gap-extra-large);
+  border: var(--design-modal-border-width) solid var(--design-border);
+  border-radius: var(--design-portfolio-card-radius);
+  background: var(--design-card-surface);
+  scroll-margin-top: calc(var(--design-header-height) + var(--design-gap-large));
+}
+
+.processHeader.processHeader {
+  flex-wrap: wrap;
+}
+
+.processIntro.processIntro {
+  max-width: var(--design-hero-width);
+}
+
+.processTitle.processTitle {
+  margin: 0;
+  color: var(--design-text);
+  font-size: var(--design-title-size);
+  line-height: var(--design-modal-title-line);
+}
+
+.processDescription.processDescription {
+  margin: 0;
+  color: var(--design-muted);
+  font-size: var(--design-portfolio-body-size);
+  line-height: var(--design-portfolio-body-line);
+}
+
+.timelineTag.timelineTag {
+  flex-shrink: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--design-full-radius);
+  background: var(--design-secondary);
+  color: var(--design-text);
+  font-size: var(--design-label-size);
+}
+
+.processSteps.processSteps {
+  width: 100%;
+}
+
+.processStep.processStep {
+  height: 100%;
+}
+
+.stepTrack.stepTrack {
+  width: 100%;
+  min-height: var(--design-process-step-marker-size);
+}
+
+.stepMarker.stepMarker {
+  flex: 0 0 var(--design-process-step-marker-size);
+  width: var(--design-process-step-marker-size);
+  height: var(--design-process-step-marker-size);
+  border: var(--design-modal-border-width) solid var(--design-border);
+  border-radius: var(--design-full-radius);
+  background: var(--design-surface);
+  color: var(--design-text);
+  font-size: var(--design-portfolio-meta-size);
+}
+
+.activeStep.activeStep {
+  border-color: var(--design-primary);
+  background: var(--design-primary);
+}
+
+.nextStep.nextStep {
+  border-color: var(--design-primary);
+}
+
+.stepConnector.stepConnector {
+  display: block;
+  flex: 1;
+  height: var(--design-modal-border-width);
+  margin-inline-start: var(--design-gap-small);
+  background: var(--design-border);
+  font-size: 0;
+  line-height: 0;
+}
+
+.completeConnector.completeConnector {
+  background: var(--design-primary);
+}
+
+.stepTitle.stepTitle {
+  margin: 0;
+  color: var(--design-text);
+  font-size: var(--design-portfolio-card-title-mobile-size);
+  line-height: var(--design-portfolio-meta-line);
+}
+
+.stepDescription.stepDescription {
+  margin: 0;
+  color: var(--design-muted);
+  font-size: var(--design-process-step-description-size);
+  line-height: var(--design-portfolio-meta-line);
+}
+
+.aboutContent.aboutContent {
+  width: 100%;
+}
+
+.aboutTitle.aboutTitle {
+  font-size: var(--design-portfolio-heading-size);
+  line-height: var(--design-portfolio-heading-line);
+}
+
+.aboutDescription.aboutDescription {
+  font-size: var(--design-portfolio-body-size);
+  line-height: var(--design-portfolio-body-line);
+}
+
+.testimonials.testimonials {
+  width: 100%;
+}
+
+.testimonialCard.testimonialCard {
+  height: 100%;
+  border-color: var(--design-border);
+  border-radius: var(--design-portfolio-card-radius);
+  background: var(--design-card-surface);
+}
+
+.testimonialBody.testimonialBody {
+  height: 100%;
+}
+
+.testimonialQuote.testimonialQuote {
+  margin: 0;
+  color: var(--design-text);
+  font-size: var(--design-portfolio-body-size);
+  line-height: var(--design-portfolio-body-line);
+}
+
+.testimonialDivider.testimonialDivider {
+  margin: var(--design-gap-small) 0;
+  border-color: var(--design-border);
+}
+
+.testimonialAttribution.testimonialAttribution {
+  gap: 0;
+}
+
+.testimonialName.testimonialName {
+  color: var(--design-text);
+  font-size: var(--design-portfolio-card-title-mobile-size);
+  line-height: var(--design-portfolio-meta-line);
+}
+
+.testimonialProject.testimonialProject {
+  color: var(--design-muted);
+  font-size: var(--design-label-size);
+  line-height: var(--design-portfolio-meta-line);
+}
+
+.testimonialQuoteMark.testimonialQuoteMark {
+  color: var(--design-primary);
+  font-size: var(--design-portfolio-card-title-size);
+  font-weight: 600;
+}
+
+.aboutCta.aboutCta {
+  width: 100%;
+  max-width: var(--design-content-width);
+  margin-inline: auto;
+  padding: var(--design-gap-extra-large);
+  border-radius: var(--design-portfolio-card-radius);
+  background: var(--design-primary);
+}
+
+.aboutCtaCopy.aboutCtaCopy {
+  max-width: var(--design-hero-width);
+}
+
+.aboutCtaTitle.aboutCtaTitle {
+  margin: 0;
+  color: var(--design-text);
+  font-family: var(--font-alata), sans-serif;
+  font-size: var(--design-portfolio-heading-size);
+  font-weight: 400;
+  line-height: var(--design-portfolio-heading-line);
+}
+
+.aboutCtaDescription.aboutCtaDescription {
+  margin: 0;
+  color: var(--design-text);
+  font-size: var(--design-portfolio-body-size);
+  line-height: var(--design-portfolio-body-line);
+}
+
+.aboutCtaButton.aboutCtaButton {
+  flex-shrink: 0;
+  border-color: var(--design-text);
+  background: var(--design-text);
+  color: var(--design-surface);
+}
+
+.aboutCtaButton.aboutCtaButton:hover {
+  border-color: var(--design-muted);
+  background: var(--design-muted);
+  color: var(--design-surface);
+}
+
+.aboutCtaButton.aboutCtaButton:focus-visible {
+  outline: var(--design-focus-outline-width) solid var(--design-text);
+  outline-offset: var(--design-focus-outline-offset);
+}
+
+.aboutTag.aboutTag {
+  width: fit-content;
+  margin: 0;
+  border-color: var(--design-border);
+  background: var(--design-secondary);
+  color: var(--design-muted);
+}
+
+@media (max-width: 575px) {
+  .section.section {
+    padding-inline: var(--design-mobile-margin);
+  }
+
+  .servicesSection.servicesSection {
+    padding-inline: var(--design-mobile-margin);
+  }
+
+  .sectionTitle.sectionTitle {
+    font-size: var(--design-portfolio-heading-mobile-size);
+    line-height: var(--design-portfolio-heading-mobile-line);
+  }
+
+  .processPanel.processPanel {
+    padding: var(--design-gap-medium);
+  }
+
+  .aboutCta.aboutCta {
+    align-items: stretch;
+    flex-direction: column;
+    padding: var(--design-gap-medium);
+  }
+
+  .aboutTitle.aboutTitle,
+  .aboutCtaTitle.aboutCtaTitle {
+    font-size: var(--design-portfolio-heading-mobile-size);
+    line-height: var(--design-portfolio-heading-mobile-line);
+  }
+
+  .aboutCtaButton.aboutCtaButton {
+    width: 100%;
+  }
+
+  .stepConnector.stepConnector {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serviceCard.serviceCard {
+    transition: none;
+  }
+}

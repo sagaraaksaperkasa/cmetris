@@ -1,0 +1,91 @@
+.footer.footer {
+  padding: 0;
+  border-top: var(--design-modal-border-width) solid var(--design-border);
+  background: var(--design-elevated);
+}
+
+.inner.inner {
+  width: 100%;
+  max-width: var(--design-content-width);
+  min-height: var(--design-footer-height);
+  margin: 0 auto;
+  padding: var(--design-gap-small) var(--design-gap-medium);
+}
+
+.brandContact.brandContact {
+  flex-shrink: 0;
+}
+
+.logo.logo {
+  display: block;
+  width: var(--design-footer-logo-width);
+  line-height: 0;
+}
+
+.logoImage.logoImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+
+.contactDetails.contactDetails {
+  color: var(--design-muted);
+  font-size: var(--design-footer-text-size);
+  line-height: var(--design-footer-text-line);
+}
+
+.contactIcon.contactIcon {
+  font-size: var(--design-footer-text-size);
+  line-height: var(--design-footer-text-line);
+}
+
+.contactText.contactText,
+.email.email,
+.copyright.copyright {
+  color: var(--design-muted);
+  font-size: var(--design-footer-text-size);
+  line-height: var(--design-footer-text-line);
+}
+
+.email.email {
+  text-decoration: none;
+}
+
+.email.email:hover {
+  color: var(--design-text);
+}
+
+.email.email:focus-visible {
+  border-radius: var(--design-radius);
+  outline: var(--design-focus-outline-width) solid var(--design-text);
+  outline-offset: var(--design-focus-outline-offset);
+}
+
+.separator.separator {
+  color: var(--design-muted);
+  font-size: var(--design-footer-text-size);
+  line-height: var(--design-footer-text-line);
+}
+
+.copyright.copyright {
+  text-align: end;
+}
+
+@media (max-width: 575px) {
+  .inner.inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--design-gap-medium);
+    padding: var(--design-gap-medium) var(--design-mobile-margin);
+  }
+
+  .contactDetails.contactDetails {
+    flex-wrap: wrap;
+  }
+
+  .copyright.copyright {
+    text-align: start;
+  }
+}

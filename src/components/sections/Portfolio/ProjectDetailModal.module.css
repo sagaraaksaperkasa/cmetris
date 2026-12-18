@@ -1,0 +1,146 @@
+.modalRoot.modalRoot :global(.ant-modal),
+.modalRoot.modalRoot :global(.ant-modal-mask) {
+  animation-duration: var(--design-modal-motion-duration);
+  transition-duration: var(--design-modal-motion-duration);
+}
+
+.accessibleHeader.accessibleHeader {
+  position: absolute;
+  z-index: 1;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.accessibleTitle {
+  position: absolute;
+}
+
+.modalContent {
+  position: relative;
+}
+
+.imageWrap.imageWrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: var(--design-modal-image-ratio);
+}
+
+.projectImage {
+  object-fit: cover;
+}
+
+.closeButton.closeButton {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--design-gap-medium);
+  inset-inline-end: var(--design-gap-medium);
+  border-color: var(--design-border);
+  background: var(--design-surface);
+  color: var(--design-text);
+}
+
+.closeButton.closeButton:focus-visible {
+  outline: var(--design-focus-outline-width) solid var(--design-primary);
+  outline-offset: var(--design-focus-outline-offset);
+}
+
+.content.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--design-gap-large);
+  padding: var(--design-gap-large);
+}
+
+.titleRow.titleRow {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--design-gap-medium);
+}
+
+.projectTitle.projectTitle {
+  margin: 0;
+  color: var(--design-text);
+  font-size: var(--design-modal-title-size);
+  line-height: var(--design-modal-title-line);
+}
+
+.categoryTag.categoryTag {
+  flex-shrink: 0;
+  margin: 0;
+  border-color: var(--design-border);
+  background: var(--design-secondary);
+  color: var(--design-muted);
+  font-size: var(--design-label-size);
+}
+
+.projectMeta.projectMeta {
+  margin: 0;
+  color: var(--design-muted);
+  font-size: var(--design-portfolio-meta-size);
+}
+
+.fullDescription.fullDescription {
+  margin: 0;
+  color: var(--design-text);
+  font-size: var(--design-modal-description-size);
+  line-height: var(--design-modal-description-line);
+}
+
+.infoPanel.infoPanel {
+  width: 100%;
+  padding: var(--design-gap-large);
+  border: var(--design-modal-border-width) solid var(--design-border);
+  border-radius: var(--design-radius);
+  background: var(--design-card-surface);
+}
+
+.infoColumn.infoColumn {
+  min-width: 0;
+}
+
+.infoLabel.infoLabel {
+  color: var(--design-muted);
+  font-size: var(--design-label-size);
+  letter-spacing: var(--design-label-letter-spacing);
+}
+
+.infoValue.infoValue {
+  color: var(--design-text);
+  font-weight: 600;
+}
+
+.divider.divider {
+  margin: 0;
+  border-color: var(--design-border);
+}
+
+.footer.footer {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--design-gap-small);
+}
+
+@media (max-width: 575px) {
+  .content.content {
+    padding: var(--design-mobile-margin);
+  }
+
+  .projectTitle.projectTitle {
+    font-size: var(--design-portfolio-card-title-size);
+    line-height: var(--design-portfolio-card-title-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modalRoot.modalRoot :global(.ant-modal),
+  .modalRoot.modalRoot :global(.ant-modal-mask) {
+    animation-duration: var(--design-modal-reduced-motion-duration);
+    transition-duration: var(--design-modal-reduced-motion-duration);
+  }
+}

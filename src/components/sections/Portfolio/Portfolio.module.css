@@ -1,0 +1,192 @@
+.section.section {
+  width: 100%;
+  max-width: var(--design-content-width);
+  margin: 0 auto;
+  padding: var(--design-section-spacing) var(--design-page-margin);
+  scroll-margin-top: calc(var(--design-header-height) + var(--design-gap-large));
+}
+
+.gridRoot.gridRoot {
+  width: 100%;
+  gap: var(--design-gap-extra-large);
+}
+
+.sectionHeader.sectionHeader {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: var(--design-gap-large);
+}
+
+.intro.intro {
+  max-width: var(--design-hero-width);
+}
+
+.sectionTitle.sectionTitle {
+  margin: 0;
+  color: var(--design-text);
+  font-family: var(--font-alata), sans-serif;
+  font-size: var(--design-portfolio-heading-size);
+  font-weight: 400;
+  line-height: var(--design-portfolio-heading-line);
+}
+
+.sectionDescription.sectionDescription {
+  margin: 0;
+  color: var(--design-muted);
+  font-size: var(--design-body-size);
+  line-height: var(--design-body-line);
+}
+
+.filters.filters {
+  max-width: 100%;
+  justify-content: flex-end;
+}
+
+.filters.filters :global(.ant-btn) {
+  padding-inline: var(--design-portfolio-filter-padding-inline);
+}
+
+.cards.cards {
+  width: 100%;
+}
+
+.cardLink {
+  display: block;
+  height: 100%;
+  border-radius: var(--design-portfolio-card-radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardLink:focus-visible {
+  outline: var(--design-focus-outline-width) solid var(--design-primary);
+  outline-offset: var(--design-focus-outline-offset);
+}
+
+.projectCard.projectCard {
+  height: 100%;
+  overflow: hidden;
+  border-color: var(--design-border);
+  border-radius: var(--design-portfolio-card-radius);
+  background: var(--design-card-surface);
+  transition:
+    border-color var(--design-portfolio-motion) ease-out,
+    background-color var(--design-portfolio-motion) ease-out;
+}
+
+.cardLink:hover .projectCard.projectCard,
+.cardLink:focus-visible .projectCard.projectCard {
+  border-color: var(--design-primary);
+  background: var(--design-card-surface-hover);
+}
+
+.imageWrap.imageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--design-portfolio-image-ratio);
+  overflow: hidden;
+}
+
+.projectImage {
+  object-fit: cover;
+  transition: transform var(--design-portfolio-motion) ease-out;
+}
+
+.cardLink:hover .projectImage,
+.cardLink:focus-visible .projectImage {
+  transform: scale(var(--design-portfolio-image-scale));
+}
+
+.cardHeading.cardHeading {
+  min-width: 0;
+}
+
+.cardTitle.cardTitle {
+  min-width: 0;
+  margin: 0;
+  color: var(--design-text);
+  font-size: var(--design-portfolio-card-title-size);
+  line-height: var(--design-portfolio-card-title-line);
+}
+
+.categoryTag.categoryTag {
+  flex-shrink: 0;
+  margin: 0;
+  border-color: var(--design-border);
+  background: var(--design-secondary);
+  color: var(--design-muted);
+  font-size: var(--design-label-size);
+}
+
+.cardDescription.cardDescription {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--design-muted);
+  font-size: var(--design-portfolio-body-size);
+  line-height: var(--design-portfolio-body-line);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.cardMeta.cardMeta {
+  margin-top: var(--design-gap-small);
+  color: var(--design-muted);
+  font-size: var(--design-portfolio-meta-size);
+  line-height: var(--design-portfolio-meta-line);
+}
+
+.cardMeta.cardMeta :global(.ant-typography-secondary) {
+  color: var(--design-muted);
+}
+
+.detail.detail {
+  flex-shrink: 0;
+}
+
+.detailLabel.detailLabel {
+  color: var(--design-text);
+  font-size: var(--design-portfolio-meta-size);
+}
+
+.detailArrow {
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 991px) {
+  .sectionHeader.sectionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filters.filters {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 575px) {
+  .section.section {
+    padding-inline: var(--design-mobile-margin);
+  }
+
+  .sectionTitle.sectionTitle {
+    font-size: var(--design-portfolio-heading-mobile-size);
+    line-height: var(--design-portfolio-heading-mobile-line);
+  }
+
+  .cardTitle.cardTitle {
+    font-size: var(--design-portfolio-card-title-mobile-size);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projectCard.projectCard,
+  .projectImage {
+    transition: none;
+  }
+
+  .cardLink:hover .projectImage,
+  .cardLink:focus-visible .projectImage {
+    transform: none;
+  }
+}

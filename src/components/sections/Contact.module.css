@@ -1,0 +1,88 @@
+.section.section {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--design-section-spacing) var(--design-page-margin);
+  background: var(--design-elevated);
+  scroll-margin-top: calc(var(--design-header-height) + var(--design-gap-large));
+}
+
+.container.container {
+  width: 100%;
+  max-width: var(--design-content-width);
+  margin-inline: auto;
+}
+
+.content.content {
+  width: 100%;
+}
+
+.contactInfo.contactInfo {
+  width: 100%;
+}
+
+.title.title {
+  margin: 0;
+  color: var(--design-text);
+  font-family: var(--font-alata), sans-serif;
+  font-size: var(--design-portfolio-heading-size);
+  font-weight: 400;
+  line-height: var(--design-portfolio-heading-line);
+}
+
+.intro.intro {
+  max-width: var(--design-hero-width);
+  color: var(--design-muted);
+  font-size: var(--design-body-size);
+  line-height: var(--design-body-line);
+}
+
+.iconBox.iconBox {
+  flex: 0 0 var(--design-contact-icon-size);
+  width: var(--design-contact-icon-size);
+  height: var(--design-contact-icon-size);
+  border-radius: var(--design-radius);
+  background: var(--design-secondary);
+  color: var(--design-text);
+  font-size: var(--design-portfolio-card-title-mobile-size);
+}
+
+.itemTitle.itemTitle {
+  color: var(--design-text);
+  font-size: var(--design-portfolio-card-title-mobile-size);
+  line-height: var(--design-portfolio-meta-line);
+}
+
+.itemDescription.itemDescription {
+  color: var(--design-muted);
+  font-size: var(--design-portfolio-body-size);
+  line-height: var(--design-portfolio-body-line);
+}
+
+.formPanel.formPanel {
+  width: 100%;
+  border: var(--design-modal-border-width) solid var(--design-border);
+  border-radius: var(--design-modal-radius);
+  background: var(--design-card-surface);
+}
+
+.submitRow.submitRow {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .section.section {
+    padding: var(--design-section-medium-spacing) var(--design-mobile-margin);
+  }
+
+  .title.title {
+    font-size: var(--design-portfolio-heading-mobile-size);
+    line-height: var(--design-portfolio-heading-mobile-line);
+  }
+}
+
+@media (max-width: 575px) {
+  .submitButton.submitButton {
+    width: 100%;
+  }
+}
