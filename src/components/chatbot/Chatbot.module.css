@@ -149,10 +149,17 @@
 .messageBubble.messageBubble {
   max-width: 85%;
   min-width: 0;
-  padding: var(--design-gap-medium);
+  padding: var(--design-gap-small);
   border: var(--design-modal-border-width) solid transparent;
   border-radius: var(--design-portfolio-card-radius);
+  font-family: var(--font-instrument-sans), sans-serif;
+  font-size: var(--design-chat-message-size);
+  line-height: var(--design-chat-message-line);
   overflow-wrap: anywhere;
+}
+
+.messageBubble :global(p) {
+  margin-block: 0;
 }
 
 .messageBubble.assistantBubble {
@@ -166,120 +173,6 @@
 .userBubble {
   background: var(--design-secondary);
   color: var(--design-text);
-}
-
-.formattedMessage {
-  width: 100%;
-  min-width: 0;
-  color: inherit;
-  font-family: var(--font-instrument-sans), sans-serif;
-  font-size: var(--design-body-size);
-  overflow-wrap: anywhere;
-}
-
-.formattedMessage :global(.ant-typography) {
-  font-family: inherit;
-}
-
-.markdownParagraph.markdownParagraph {
-  margin: 0;
-  color: inherit;
-  line-height: var(--design-body-line);
-  overflow-wrap: anywhere;
-}
-
-.markdownHeading.markdownHeading {
-  margin-block: var(--design-gap-medium) var(--design-gap-small);
-  color: inherit;
-  font-size: var(--design-portfolio-card-title-mobile-size);
-  line-height: var(--design-portfolio-meta-line);
-  overflow-wrap: anywhere;
-}
-
-.markdownDivider.markdownDivider {
-  margin-block: var(--design-gap-medium);
-  border-color: var(--design-border);
-}
-
-.markdownQuote.markdownQuote {
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  border-inline-start: var(--design-modal-border-width) solid var(--design-primary);
-  border-radius: 0;
-  background: transparent;
-}
-
-.markdownQuote :global(.ant-alert-description) {
-  color: inherit;
-  overflow-wrap: anywhere;
-}
-
-.markdownList {
-  min-width: 0;
-  padding-inline-start: var(--design-gap-small);
-  gap: var(--design-gap-small);
-}
-
-.markdownListItem {
-  min-width: 0;
-}
-
-.markdownListItem[data-depth="2"] {
-  padding-inline-start: var(--design-gap-medium);
-}
-
-.markdownListMarker {
-  flex: none;
-  color: var(--design-primary);
-}
-
-.markdownListContent {
-  min-width: 0;
-  flex: 1;
-  gap: 0;
-}
-
-.markdownTableWrap {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-.markdownTable.markdownTable {
-  min-width: 100%;
-}
-
-.markdownTableWrap :global(.ant-table-wrapper) {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.markdownTableWrap :global(.ant-table-container) {
-  width: max-content;
-  min-width: 100%;
-}
-
-.markdownTableWrap :global(.ant-table-content) {
-  overflow-x: auto;
-}
-
-.markdownTableWrap :global(.ant-table-cell) {
-  overflow-wrap: anywhere;
-}
-
-.markdownCodeBlock {
-  min-width: 0;
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.markdownLink {
-  color: var(--design-primary);
-  overflow-wrap: anywhere;
 }
 
 .latestButton.latestButton {

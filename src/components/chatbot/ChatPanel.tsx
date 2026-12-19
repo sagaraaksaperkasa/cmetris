@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import ReactMarkdown, { type Components } from "react-markdown";
 import type { CSSProperties } from "react";
 import {
   Alert,
@@ -26,7 +27,6 @@ import { chatbotConfig } from "@/data/chatbot-config";
 import type { ChatState } from "./useChat";
 import type { ChatLayoutMode } from "./useChatLayoutMode";
 import { useVisualViewport } from "./useVisualViewport";
-import MarkdownMessage from "./MarkdownMessage";
 import styles from "./Chatbot.module.css";
 
 type ChatPanelProps = {
@@ -47,6 +47,38 @@ type ChatPanelStyle = CSSProperties & {
   "--chat-visual-height"?: string;
   "--chat-visual-top"?: string;
 };
+
+const markdownBaseUrl = "https://cmetris.invalid";
+const markdownComponents: Components = {
+  img: ({ alt }) => alt ?? null,
+};
+
+function transformMarkdownUrl(url: string, key: string): string {
+  if (key !== "href") {
+    return "";
+  }
+
+  const candidate = url.trim();
+  if (!candidate || /[\u0000-\u001f\u007f]/.test(candidate) || /^[/\\]{2}/.test(candidate)) {
+    return "";
+  }
+
+  try {
+    const parsedUrl = new URL(candidate, markdownBaseUrl);
+    if (
+      parsedUrl.protocol === "http:" ||
+      parsedUrl.protocol === "https:" ||
+      parsedUrl.protocol === "mailto:" ||
+      parsedUrl.protocol === "tel:"
+    ) {
+      return candidate;
+    }
+  } catch {
+    return "";
+  }
+
+  return "";
+}
 
 function usePageScrollLock(active: boolean): void {
   useEffect(() => {
@@ -264,10 +296,13 @@ function ChatPanelContent({
                 vertical
               >
                 {message.content ? (
-                  <MarkdownMessage
-                    content={message.content}
-                    streaming={message.status === "streaming"}
-                  />
+                  <ReactMarkdown
+                    components={markdownComponents}
+                    skipHtml
+                    urlTransform={transformMarkdownUrl}
+                  >
+                    {message.content}
+                  </ReactMarkdown>
                 ) : message.status === "loading" && chat.isWaitingForToken ? (
                   <Spin size="small" />
                 ) : null}

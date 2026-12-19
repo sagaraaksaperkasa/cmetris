@@ -94,6 +94,8 @@ export const design = {
   chatPanelRadius: "16px",
   chatPanelShadow: "0 16px 48px rgba(0, 0, 0, 0.32)", // TODO(design-system): confirm assistant shadow.
   chatControlSize: "44px",
+  chatMessageSize: "14px", // TODO(design-system): confirm chat message typography.
+  chatMessageLine: "20px", // TODO(design-system): confirm chat message line-height.
   inputFontSize: "16px",
 };
 
