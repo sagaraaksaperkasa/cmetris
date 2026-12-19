@@ -6,10 +6,17 @@ body {
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 * {
   box-sizing: border-box;
+}
+
+button,
+[role="button"],
+.ant-btn {
+  touch-action: manipulation;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { Grid } from "antd";
 import {
   Button,
   Card,
@@ -55,6 +56,8 @@ const contactItems = [
 ];
 
 export default function Contact() {
+  const screens = Grid.useBreakpoint();
+
   const handleSubmit = (values: ConsultationFormValues) => {
     const message = [
       `Halo ${site.name}, saya ingin konsultasi proyek interior.`,
@@ -81,11 +84,11 @@ export default function Contact() {
     >
       <Flex className={styles.container}>
         <Row
-          gutter={[design.gapExtraLarge, design.gapExtraLarge]}
+          gutter={[screens.xl ? design.gapExtraLarge : 0, design.gapExtraLarge]}
           align="top"
           className={styles.content}
         >
-          <Col xs={24} md={10}>
+          <Col xs={24} xl={10}>
             <Flex vertical gap="large" className={styles.contactInfo}>
               <Flex vertical gap="small">
                 <Title level={2} id="contact-title" className={styles.title}>
@@ -118,7 +121,7 @@ export default function Contact() {
               </Flex>
             </Flex>
           </Col>
-          <Col xs={24} md={14}>
+          <Col xs={24} xl={14}>
             <Card className={styles.formPanel} styles={{ body: { padding: design.gapExtraLarge } }}>
               <Form<ConsultationFormValues>
                 layout="vertical"

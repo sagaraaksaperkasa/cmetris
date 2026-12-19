@@ -10,7 +10,6 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MAX_BODY_BYTES = 64 * 1024;
-const MAX_MESSAGE_LENGTH = 500;
 const MAX_HISTORY_MESSAGES = 12;
 const RATE_LIMIT_REQUESTS = 10;
 const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -135,8 +134,8 @@ function getChatMessages(body: unknown): ChatMessage[] {
       throw new RequestError(400, "Jenis pesan tidak didukung. Silakan kirim ulang.");
     }
 
-    if (typeof content !== "string" || [...content].length > MAX_MESSAGE_LENGTH) {
-      throw new RequestError(400, "Pesan maksimal 500 karakter. Silakan ringkas pesan Anda.");
+    if (typeof content !== "string") {
+      throw new RequestError(400, "Pesan chat tidak valid. Silakan kirim ulang.");
     }
 
     validatedMessages.push({ role, content });
@@ -207,7 +206,7 @@ export async function POST(request: Request): Promise<Response> {
       {
         model: getGroqModel(),
         messages: [{ role: "system", content: buildChatbotSystemPrompt() }, ...messages],
-        max_completion_tokens: 400,
+        max_completion_tokens: 700,
         reasoning_effort: "low",
         include_reasoning: false,
         stream: true,

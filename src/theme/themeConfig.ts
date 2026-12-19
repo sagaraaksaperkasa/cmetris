@@ -86,13 +86,18 @@ export const design = {
   footerHeight: "80px", // TODO(design-system): confirm footer height.
   contactIconSize: "40px", // TODO(design-system): confirm contact icon box size.
   chatPanelWidth: "380px", // TODO(design-system): confirm assistant panel width.
-  chatPanelMaxHeight: "70vh", // TODO(design-system): confirm assistant panel height.
-  chatDrawerHeight: "85dvh", // TODO(design-system): confirm mobile assistant height.
-  chatPanelBottom: "88px", // TODO(design-system): confirm panel offset from launcher.
+  chatPanelHeight: "640px", // TODO(design-system): confirm assistant panel height.
+  chatPanelMaxHeight: "70vh", // Fallback for browsers without dynamic viewport units.
+  chatTabletPanelWidth: "440px", // TODO(design-system): confirm tablet assistant width.
   chatLauncherOffset: "24px", // TODO(design-system): confirm launcher offset.
+  chatLauncherSize: "48px", // Ant Design FloatButton default control size.
   chatPanelRadius: "16px",
   chatPanelShadow: "0 16px 48px rgba(0, 0, 0, 0.32)", // TODO(design-system): confirm assistant shadow.
+  chatControlSize: "44px",
+  inputFontSize: "16px",
 };
+
+const inputFontSize = Number.parseFloat(design.inputFontSize);
 
 export const themeConfig: ThemeConfig = {
   token: {
@@ -107,6 +112,21 @@ export const themeConfig: ThemeConfig = {
   },
   components: {
     Button: { primaryColor: design.text, colorPrimaryHover: design.primaryHover, controlHeightLG: 48 },
+    Input: {
+      inputFontSize,
+      inputFontSizeLG: inputFontSize,
+      inputFontSizeSM: inputFontSize,
+    },
+    InputNumber: {
+      inputFontSize,
+      inputFontSizeLG: inputFontSize,
+      inputFontSizeSM: inputFontSize,
+    },
+    Select: {
+      fontSize: inputFontSize,
+      fontSizeLG: inputFontSize,
+      fontSizeSM: inputFontSize,
+    },
     Menu: {
       itemBg: "transparent",
       horizontalItemSelectedColor: design.text,

@@ -106,11 +106,13 @@
   color: var(--design-muted);
 }
 
-@media (max-width: 575px) {
+@media (max-width: 767px) {
   .hero.hero {
     padding-inline: var(--design-mobile-margin);
   }
+}
 
+@media (max-width: 575px) {
   .title.title {
     font-size: var(--design-mobile-display-size);
     line-height: var(--design-mobile-display-line);

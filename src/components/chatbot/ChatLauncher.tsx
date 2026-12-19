@@ -2,10 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { Flex, FloatButton, Tag } from "antd";
+import { Flex, FloatButton, Tag, theme } from "antd";
 import { CloseOutlined, RobotOutlined } from "@ant-design/icons";
 import { chatbotConfig } from "@/data/chatbot-config";
 import { useChat } from "./useChat";
+import { useChatLayoutMode } from "./useChatLayoutMode";
 import styles from "./Chatbot.module.css";
 
 const ChatPanel = dynamic(() => import("./ChatPanel"), { ssr: false });
@@ -15,6 +16,8 @@ export default function ChatLauncher() {
   const [hasOpened, setHasOpened] = useState(false);
   const launcherRef = useRef<HTMLDivElement>(null);
   const chat = useChat();
+  const mode = useChatLayoutMode();
+  const { token } = theme.useToken();
 
   useEffect(() => {
     if (!open) {
@@ -43,7 +46,14 @@ export default function ChatLauncher() {
 
   return (
     <>
-      <Flex ref={launcherRef} className={styles.launcher} align="center" gap="small">
+      <Flex
+        ref={launcherRef}
+        className={styles.launcher}
+        align="center"
+        gap="small"
+        data-open={open}
+        style={{ zIndex: token.zIndexPopupBase + 2 }}
+      >
         {!open && <Tag className={styles.launcherLabel}>{chatbotConfig.launcherLabel}</Tag>}
         <FloatButton
           aria-label={open ? `Tutup ${chatbotConfig.title}` : chatbotConfig.launcherLabel}
@@ -52,11 +62,19 @@ export default function ChatLauncher() {
           className={styles.launcherButton}
           icon={open ? <CloseOutlined /> : <RobotOutlined />}
           onClick={togglePanel}
+          tooltip={chatbotConfig.launcherLabel}
           style={{ position: "static" }}
           type="primary"
         />
       </Flex>
-      {hasOpened && <ChatPanel open={open} chat={chat} onClose={() => setOpen(false)} />}
+      {hasOpened && (
+        <ChatPanel
+          open={open}
+          chat={chat}
+          mode={mode}
+          onClose={() => setOpen(false)}
+        />
+      )}
     </>
   );
 }

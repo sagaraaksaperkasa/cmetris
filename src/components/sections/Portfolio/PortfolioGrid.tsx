@@ -1,5 +1,6 @@
 "use client";
 
+import { Grid } from "antd";
 import { Button, Col, Empty, Flex, Row } from "@/components/Antd";
 import type { ReactNode } from "react";
 import { useState } from "react";
@@ -16,6 +17,7 @@ type PortfolioGridProps = {
 type PortfolioFilter = "Semua" | PortfolioCategory;
 
 export default function PortfolioGrid({ projects, intro }: PortfolioGridProps) {
+  const screens = Grid.useBreakpoint();
   const [activeFilter, setActiveFilter] = useState<PortfolioFilter>("Semua");
   const categories: PortfolioFilter[] = [
     "Semua",
@@ -54,7 +56,10 @@ export default function PortfolioGrid({ projects, intro }: PortfolioGridProps) {
         </Flex>
       </Flex>
       <Row
-        gutter={[design.portfolioGutter, design.portfolioGutter]}
+        gutter={[
+          screens.md ? design.portfolioGutter : 0,
+          design.portfolioGutter,
+        ]}
         aria-live="polite"
         className={styles.cards}
       >

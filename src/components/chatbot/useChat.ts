@@ -21,6 +21,8 @@ type RetryRequest = {
 
 class ChatResponseError extends Error {}
 
+const STREAM_RENDER_INTERVAL_MS = 60;
+
 export function useChat() {
   const [messages, setMessages] = useState<ChatMessageState[]>([
     {
@@ -48,6 +50,34 @@ export function useChat() {
     setError(null);
     setIsStreaming(true);
     setIsWaitingForToken(true);
+    let content = "";
+    let lastRenderAt = 0;
+    let renderTimer: number | null = null;
+
+    function publishContent(status: ChatMessageState["status"]): void {
+      lastRenderAt = Date.now();
+      setMessages((current) =>
+        current.map((message) =>
+          message.id === request.assistantId ? { ...message, content, status } : message,
+        ),
+      );
+    }
+
+    function scheduleContentRender(): void {
+      const elapsed = Date.now() - lastRenderAt;
+      if (elapsed >= STREAM_RENDER_INTERVAL_MS) {
+        publishContent("streaming");
+        return;
+      }
+
+      if (renderTimer === null) {
+        renderTimer = window.setTimeout(() => {
+          renderTimer = null;
+          publishContent("streaming");
+        }, STREAM_RENDER_INTERVAL_MS - elapsed);
+      }
+    }
+
     setMessages((current) =>
       current.map((message) =>
         message.id === request.assistantId ? { ...message, content: "", status: "loading" } : message,
@@ -86,7 +116,6 @@ export function useChat() {
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
-      let content = "";
 
       while (true) {
         const { done, value } = await reader.read();
@@ -98,27 +127,27 @@ export function useChat() {
         content += decoder.decode(value, { stream: true });
         if (content.length > 0) {
           setIsWaitingForToken(false);
-          setMessages((current) =>
-            current.map((message) =>
-              message.id === request.assistantId ? { ...message, content, status: "streaming" } : message,
-            ),
-          );
+          scheduleContentRender();
         }
       }
 
       setIsWaitingForToken(false);
-      setMessages((current) =>
-        current.map((message) =>
-          message.id === request.assistantId ? { ...message, content, status: "success" } : message,
-        ),
-      );
+      if (renderTimer !== null) {
+        window.clearTimeout(renderTimer);
+        renderTimer = null;
+      }
+      publishContent("success");
     } catch (requestError) {
+      if (renderTimer !== null) {
+        window.clearTimeout(renderTimer);
+        renderTimer = null;
+      }
       if (controller.signal.aborted) {
         setMessages((current) =>
           current
             .filter((message) => message.id !== request.assistantId || message.content.length > 0)
             .map((message) =>
-              message.id === request.assistantId ? { ...message, status: "abort" } : message,
+              message.id === request.assistantId ? { ...message, content, status: "abort" } : message,
             ),
         );
       } else {
@@ -129,11 +158,16 @@ export function useChat() {
         );
         setMessages((current) =>
           current.map((message) =>
-            message.id === request.assistantId ? { ...message, status: "success" } : message,
+            message.id === request.assistantId
+              ? { ...message, content, status: "success" }
+              : message,
           ),
         );
       }
     } finally {
+      if (renderTimer !== null) {
+        window.clearTimeout(renderTimer);
+      }
       if (controllerRef.current === controller) {
         controllerRef.current = null;
       }
@@ -144,7 +178,7 @@ export function useChat() {
 
   function sendMessage(value: string): void {
     const content = value.trim();
-    if (!content || controllerRef.current || [...content].length > 500) {
+    if (!content || controllerRef.current) {
       return;
     }
 

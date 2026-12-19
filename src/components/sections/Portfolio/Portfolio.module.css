@@ -164,11 +164,13 @@
   }
 }
 
-@media (max-width: 575px) {
+@media (max-width: 767px) {
   .section.section {
     padding-inline: var(--design-mobile-margin);
   }
+}
 
+@media (max-width: 575px) {
   .sectionTitle.sectionTitle {
     font-size: var(--design-portfolio-heading-mobile-size);
     line-height: var(--design-portfolio-heading-mobile-line);

@@ -22,6 +22,7 @@ export function siteMetadata(): Metadata {
       apple: "/apple-icon.png",
     },
     manifest: "/manifest.webmanifest",
+    other: { "format-detection": "telephone=no" },
     openGraph: {
       type: "website",
       locale: site.locale,

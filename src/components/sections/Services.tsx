@@ -70,7 +70,7 @@ export default function Services() {
         </Flex>
         <Row gutter={[design.gridGutter, design.gridGutter]} className={styles.cards}>
           {site.services.map((service, index) => (
-            <Col key={service.title} xs={24} sm={8}>
+            <Col key={service.title} xs={24} sm={12} lg={8}>
               <Card
                 className={styles.serviceCard}
                 styles={{ body: { padding: design.gapMedium } }}
@@ -126,7 +126,7 @@ export default function Services() {
           className={styles.processSteps}
         >
           {processSteps.map((step, index) => (
-            <Col key={step.title} xs={24} sm={6}>
+            <Col key={step.title} xs={24} sm={12} xl={6}>
               <Flex vertical gap="small" className={styles.processStep}>
                 <Flex align="center" className={styles.stepTrack}>
                   <Flex

@@ -64,7 +64,7 @@ export default function About() {
           className={styles.testimonials}
         >
           {testimonials.map((testimonial) => (
-            <Col key={testimonial.name} xs={24} sm={8}>
+            <Col key={testimonial.name} xs={24} sm={12} lg={8}>
               <Card
                 className={styles.testimonialCard}
                 styles={{ body: { height: "100%", padding: design.gapLarge } }}
